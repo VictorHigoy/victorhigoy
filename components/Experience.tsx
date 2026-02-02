@@ -8,7 +8,7 @@ function Experience() {
     {
       id: 6,
       title: "Frontend Developer - Fulltime",
-      date: "January 2025 - Present Date",
+      date: "January 2025 - February 2026",
       company: "Futr Mobii",
       description:
         "Built responsive Web 3.0 interfaces with optimized performance for real-time blockchain interactions. Integrated smart contracts and Web3 APIs in collaboration with backend and blockchain teams",

@@ -23,7 +23,7 @@ export default function GrainyGradient({
   variant = "hero",
   colors,
   grain = 0.32,
-  duration = 26,
+  duration = variant === "hero" ? 8 : 26,
   intensity = 1,
 }: GradientProps) {
   const { cream, blue, deep, lavender, peach } = { ...palette, ...colors };
@@ -42,6 +42,7 @@ export default function GrainyGradient({
     <div aria-hidden="true" className={styles.mesh} data-variant={variant} style={style}>
       {variant === "hero" && (
         <>
+          <span className={styles.lavender} />
           <span className={styles.cream} />
           <span className={styles.blue} />
           <span className={styles.deep} />

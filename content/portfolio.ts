@@ -3,7 +3,7 @@ export const profile = {
   email: "higoyvictor21@gmail.com",
   location: "La Union, Philippines",
   timeZone: "Asia/Manila",
-  resume: "/Victor-Higoy-Jr-Resume.pdf",
+  resume: "/Higoy-Jr-Victor-V.-CV.docx",
   statement: "I turn complex ideas into thoughtful digital experiences.",
   bio: [
     "I’m Victor Higoy Jr., a frontend developer and UI/UX designer based in La Union, Philippines. I design interfaces and build responsive websites and scalable web applications.",

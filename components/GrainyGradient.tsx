@@ -13,7 +13,10 @@ interface GradientProps {
   variant?: "hero" | "contact";
   colors?: Partial<typeof palette>;
   grain?: number;
+  /** Base cycle in seconds. Each hero layer uses a different multiple. */
   duration?: number;
+  /** Hero movement range, from 0 (still) to 1 (full). */
+  intensity?: number;
 }
 
 export default function GrainyGradient({
@@ -21,6 +24,7 @@ export default function GrainyGradient({
   colors,
   grain = 0.32,
   duration = 26,
+  intensity = 1,
 }: GradientProps) {
   const { cream, blue, deep, lavender, peach } = { ...palette, ...colors };
   const style = {
@@ -31,7 +35,19 @@ export default function GrainyGradient({
     "--peach": peach,
     "--grain": grain,
     "--duration": duration + "s",
+    "--intensity": Math.min(1, Math.max(0, intensity)),
   } as CSSProperties;
 
-  return <div aria-hidden="true" className={styles.mesh} data-variant={variant} style={style} />;
+  return (
+    <div aria-hidden="true" className={styles.mesh} data-variant={variant} style={style}>
+      {variant === "hero" && (
+        <>
+          <span className={styles.cream} />
+          <span className={styles.blue} />
+          <span className={styles.deep} />
+          <span className={styles.peach} />
+        </>
+      )}
+    </div>
+  );
 }

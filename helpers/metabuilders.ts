@@ -11,17 +11,19 @@ export function metaBuilder({
   imgWidth?: string | number;
   imgHeight?: string | number;
 }) {
+  const siteUrl =
+    process.env.NODE_ENV === "production"
+      ? "https://victorhigoy.vercel.app/"
+      : "http://localhost:3000";
+
   return {
+    metadataBase: new URL(siteUrl),
     title: title,
     description: description,
     openGraph: {
       title: title,
       description: description,
-      url: `${
-        process.env.NODE_ENV === "production"
-          ? "https://victorhigoy.vercel.app/"
-          : "http://localhost:3000"
-      }`,
+      url: siteUrl,
       siteName: "Victor Higoy Jr",
       images: [
         {

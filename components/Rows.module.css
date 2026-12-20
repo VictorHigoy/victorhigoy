@@ -1,0 +1,152 @@
+.expertise {
+  --label-color: white;
+  position: relative;
+  isolation: isolate;
+  background-color: var(--accent);
+  color: white;
+}
+
+.expertise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/img/hero-grain.svg");
+  opacity: .1;
+}
+
+.service {
+  --rule: rgb(255 255 255 / .44);
+  --columns: clamp(36px, 8vw, 160px) 1fr auto;
+  --toggle-size: clamp(20px, 2.5vw, 46px);
+  --row-pad: clamp(24px, 2.9vw, 52px);
+}
+
+.job {
+  --columns: 23% 33% 1fr auto;
+  --toggle-size: clamp(18px, 1.6vw, 30px);
+  --row-pad: clamp(24px, 2.3vw, 44px);
+}
+
+.service, .job {
+  border-bottom: 1px solid var(--rule, var(--line));
+}
+
+.service:first-of-type, .job:first-of-type {
+  border-top: 1px solid var(--rule, var(--line));
+}
+
+.trigger, .clip {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: center;
+  column-gap: clamp(12px, 1.5vw, 32px);
+}
+
+.trigger {
+  width: 100%;
+  text-align: left;
+  padding-block: var(--row-pad);
+  letter-spacing: inherit;
+}
+
+.trigger:focus-visible { outline-offset: -2px; }
+
+.service .trigger {
+  font-size: clamp(1.625rem, 4.45vw, 5.75rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+
+.index, .period, .tools {
+  font-size: var(--small-size);
+  font-weight: 450;
+  letter-spacing: -.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.period, .job .content { color: var(--muted); }
+
+.company {
+  font-size: clamp(1.375rem, 2.2vw, 2.875rem);
+  font-weight: 480;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.role { line-height: 1.35; }
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: var(--toggle-size);
+  height: var(--toggle-size);
+}
+
+.toggle::before, .toggle::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+}
+
+.toggle::after { transform: rotate(90deg); }
+.trigger[aria-expanded="true"] .toggle::after { transform: rotate(0); }
+
+.panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.panel[aria-hidden="true"] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.clip { min-height: 0; overflow: hidden; }
+
+.content {
+  grid-column: 2;
+  padding: 0 0 var(--row-pad);
+  max-width: 56ch;
+  line-height: 1.48;
+}
+
+.tools { margin-top: 1em; }
+.job .content { grid-column: 3; }
+.job .clip::after { content: ""; width: var(--toggle-size); }
+
+.job .trigger:is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition: grid-template-rows .4s var(--ease), opacity .32s, visibility .4s;
+  }
+  .toggle::after { transition: transform .35s var(--ease); }
+  .trigger { transition: color .25s; }
+  .service .trigger > span:nth-child(2) { transition: transform .35s var(--ease); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service .trigger:hover > span:nth-child(2) { transform: translateX(6px); }
+}
+
+@media (max-width: 850px) {
+  .job { --columns: 1fr auto; }
+  .job .trigger { row-gap: 8px; }
+  .job .trigger > span:not(.toggle) { grid-column: 1; }
+  .job .toggle { grid-area: 1 / 2 / 4; }
+  .job .content { grid-column: 1 / -1; }
+  .job .clip::after { display: none; }
+  .service .content { max-width: 48ch; }
+}
+
+@media (max-width: 540px) {
+  .service { --columns: 22px 1fr auto; }
+  .service .trigger { font-size: clamp(1.4rem, 6.2vw, 1.9rem); }
+  .service .content { grid-column: 1 / -1; padding-right: 1em; }
+}

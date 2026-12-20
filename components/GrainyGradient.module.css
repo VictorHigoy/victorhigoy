@@ -1,0 +1,65 @@
+.mesh, .mesh::before, .mesh::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mesh {
+  overflow: hidden;
+  z-index: -1;
+  background: var(--cream);
+}
+
+.mesh::before {
+  content: "";
+  background:
+    radial-gradient(ellipse 49% 57% at 97% 104%, var(--peach) 18%, transparent 87%),
+    radial-gradient(ellipse 48% 35% at 6% 103%, var(--deep), transparent 90%),
+    radial-gradient(ellipse 56% 31% at 24% 96%, var(--blue) 34%, transparent 90%),
+    radial-gradient(ellipse 39% 36% at 94% 49%, var(--blue) 8%, transparent 94%),
+    radial-gradient(ellipse 80% 70% at 8% 8%, var(--cream) 55%, transparent),
+    linear-gradient(153deg, var(--cream) 31%, var(--lavender) 53%, var(--blue) 67%, var(--lavender) 82%, var(--peach));
+  animation: drift var(--duration) ease-in-out infinite alternate;
+}
+
+.mesh::after {
+  content: "";
+  background: url("/img/hero-grain.svg");
+  opacity: var(--grain);
+  mix-blend-mode: overlay;
+}
+
+.mesh[data-variant="contact"]::before {
+  background:
+    radial-gradient(ellipse 42% 51% at 106% 23%, var(--deep) 5%, var(--blue) 29%, transparent 88%),
+    radial-gradient(ellipse 70% 57% at 35% 4%, var(--peach) 4%, transparent 88%),
+    radial-gradient(ellipse 56% 53% at 8% 104%, var(--lavender) 4%, transparent 90%),
+    radial-gradient(ellipse 54% 46% at 95% 103%, var(--peach) 11%, transparent 90%),
+    linear-gradient(38deg, var(--cream) 42%, var(--lavender) 78%);
+}
+
+@media (max-width: 640px) {
+  .mesh[data-variant="contact"]::before {
+    background:
+      radial-gradient(ellipse 55% 37% at 110% 0%, var(--blue) 8%, transparent 88%),
+      radial-gradient(ellipse 105% 30% at 8% 8%, var(--peach) 10%, transparent 88%),
+      radial-gradient(ellipse 85% 46% at 105% 95%, var(--peach) 4%, transparent 94%),
+      linear-gradient(172deg, var(--lavender), var(--cream) 50%, var(--lavender));
+  }
+
+  .mesh[data-variant="hero"]::before {
+    background:
+      radial-gradient(ellipse 75% 35% at 105% 102%, var(--peach) 12%, transparent 90%),
+      radial-gradient(ellipse 90% 30% at 5% 102%, var(--deep), transparent),
+      linear-gradient(156deg, var(--cream) 37%, var(--lavender) 58%, var(--blue) 73% 83%, var(--lavender));
+  }
+}
+
+@keyframes drift {
+  from { transform: scale(1.06) translate(-2%, 2%); }
+  to { transform: scale(1.12) translate(3%, -2%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh::before { animation: none; }
+}

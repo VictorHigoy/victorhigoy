@@ -1,3 +1,101 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --paper: #f8f7f4;
+  --ink: #111;
+  --muted: #686868;
+  --accent: #003cff;
+  --line: #d8d8d8;
+  --gutter: clamp(24px, 5.6vw, 140px);
+  --section-space: clamp(80px, 12vw, 200px);
+  --heading-gap: clamp(36px, 5.6vw, 108px);
+  --body-size: clamp(1rem, 1.24vw, 1.375rem);
+  --small-size: clamp(.875rem, 1.06vw, 1.125rem);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.section-shell {
+  padding: var(--section-space) var(--gutter);
+  font-size: var(--body-size);
+  letter-spacing: -.025em;
+}
+
+.section-label {
+  display: block;
+  margin-bottom: clamp(16px, 1.9vw, 36px);
+  font-size: var(--small-size);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  color: var(--label-color, var(--accent));
+}
+
+.section-title {
+  margin-bottom: var(--heading-gap);
+  font-size: clamp(2.65rem, 8.6vw, 10.5rem);
+  font-weight: 440;
+  letter-spacing: -.065em;
+  line-height: .98;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  position: relative;
+  width: fit-content;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+
+.text-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(50% - .85em);
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.text-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+
+@keyframes reveal-text {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes reveal-image {
+  from { clip-path: inset(0 0 14%); opacity: .55; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .text-link::after { transition: transform .25s var(--ease); }
+
+  .revealed[data-reveal="image"] {
+    animation: reveal-image .8s var(--ease) backwards;
+  }
+
+  .revealed[data-reveal="true"] {
+    animation: reveal-text .65s var(--ease) backwards;
+  }
+
+  .revealed > .section-title { animation: reveal-text .65s .07s var(--ease) backwards; }
+}
+
+@media (max-width: 640px) {
+  .section-title { font-size: clamp(2.4rem, 11.3vw, 4.5rem); }
+}

@@ -1,9 +1,11 @@
-import React from "react";
 import HomePage from "@/components/HomePage";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import About from "@/components/About";
+import Expertise from "@/components/Expertise";
+import Experience from "@/components/Experience";
+import Toolkit from "@/components/Toolkit";
 import Footer from "@/components/Footer";
+import RevealOnScroll from "@/components/RevealOnScroll";
 import { metaBuilder } from "@/helpers/metabuilders";
 
 export async function generateMetadata() {
@@ -12,16 +14,20 @@ export async function generateMetadata() {
     description: "Frontend Developer based in the Philippines",
   });
 }
-function Home() {
+
+export default function Home() {
   return (
-    <div className="w-full overflow-hidden">
-      <HomePage />
-      <About />
-      <Experience />
-      <Projects />
+    <>
+      <main>
+        <HomePage />
+        <Projects />
+        <About />
+        <Expertise />
+        <Experience />
+        <Toolkit />
+      </main>
       <Footer />
-    </div>
+      <RevealOnScroll />
+    </>
   );
 }
-
-export default Home;

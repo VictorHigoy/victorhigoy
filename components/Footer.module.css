@@ -1,0 +1,89 @@
+.contact {
+  --label-color: var(--ink);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding-block: clamp(64px, 8vw, 150px) clamp(20px, 2.5vw, 48px);
+}
+
+.invitation {
+  margin: clamp(28px, 3vw, 56px) 0 var(--heading-gap);
+  font-size: clamp(3.5rem, 14.6vw, 20rem);
+  line-height: .9;
+  font-weight: 440;
+  letter-spacing: -.065em;
+}
+
+.invitation a { display: inline-block; }
+.invitation svg {
+  display: inline;
+  width: .63em;
+  margin-left: .18em;
+  vertical-align: baseline;
+}
+
+.links, .colophon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.links { gap: 36px; }
+.email { display: grid; }
+
+.email a {
+  font-size: clamp(1.4rem, 2.6vw, 3.5rem);
+  font-weight: 450;
+  letter-spacing: -.05em;
+}
+
+.email button { font-size: var(--small-size); }
+.email button::after { transform: scaleX(1); }
+.email button:hover::after { transform: scaleX(0); }
+
+.socials {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  column-gap: 4vw;
+}
+
+.colophon {
+  margin-top: var(--heading-gap);
+  padding-top: clamp(18px, 1.8vw, 36px);
+  border-top: 1px solid rgb(17 17 17 / .42);
+  font-size: var(--small-size);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .invitation svg { transition: transform .35s var(--ease); }
+}
+
+@media (max-width: 900px) {
+  .links { flex-direction: column; align-items: flex-start; }
+  .socials {
+    width: 100%;
+    justify-content: space-between;
+    font-size: var(--small-size);
+    gap: 0 8px;
+  }
+}
+
+@media (max-width: 680px) {
+  .invitation { font-size: 17.4vw; }
+  .colophon {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .colophon p:nth-child(2) { grid-area: 1 / 1 / 2 / -1; }
+}
+
+@media (max-width: 360px) {
+  .socials { grid-template-rows: repeat(3, auto); }
+  .email a { font-size: 6.4vw; }
+}

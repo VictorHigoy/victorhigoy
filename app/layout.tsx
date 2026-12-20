@@ -1,5 +1,8 @@
+import localFont from "next/font/local";
 import "./globals.css";
 import { metaBuilder } from "@/helpers/metabuilders";
+
+const geist = localFont({ src: "../components/geist.woff2", weight: "100 900" });
 
 export async function generateMetadata() {
   return metaBuilder({
@@ -15,12 +18,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <link rel="icon" type="image/x-icon" href="/favicon.svg" />
-      <body
-        className={`font-sans bg-[#002D62] bg-[url("/img/NoiseAndTexture.svg")]`}
-      >
-        {children}
-      </body>
+      <body className={geist.className}>{children}</body>
     </html>
   );
 }

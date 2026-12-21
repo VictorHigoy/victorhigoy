@@ -1,6 +1,7 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import BotpressChat from "@/components/BotpressChat";
+import PortfolioAnalytics from "@/components/PortfolioAnalytics";
 import { metaBuilder } from "@/helpers/metabuilders";
 
 const geist = localFont({ src: "../components/geist.woff2", weight: "100 900" });
@@ -28,6 +29,7 @@ export default function RootLayout({
       <body className={geist.className}>
         {children}
         <BotpressChat />
+        <PortfolioAnalytics />
       </body>
     </html>
   );

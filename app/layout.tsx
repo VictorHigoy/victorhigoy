@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import "./globals.css";
+import BotpressChat from "@/components/BotpressChat";
 import { metaBuilder } from "@/helpers/metabuilders";
 
 const geist = localFont({ src: "../components/geist.woff2", weight: "100 900" });
@@ -18,7 +19,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={geist.className}>{children}</body>
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css"
+        />
+      </head>
+      <body className={geist.className}>
+        {children}
+        <BotpressChat />
+      </body>
     </html>
   );
 }

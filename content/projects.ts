@@ -8,12 +8,36 @@ interface Project {
   imageAlt: string;
   backdrop: string;
   link: string;
-  status: "live" | "archived";
+  status: "live" | "archived" | "In Development";
+  caseStudy?: string;
 }
+
+export const dwell = {
+  title: "DWELL",
+  subtitle: "Premium Real Estate Marketplace",
+  category: "Real Estate / Web Application",
+  role: "Full-Stack Developer & UI/UX Designer",
+  type: "Personal Project",
+  added: 2026,
+  technologies: [
+    "Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui",
+    "Motion", "Zustand", "Leaflet", "OpenStreetMap", "Vercel",
+  ],
+  description:
+    "DWELL is an independent portfolio project with 30 fictional property listings. I built this premium real estate marketplace with Next.js and TypeScript so visitors can search an interactive map, compare homes side by side, estimate mortgage payments and save a shortlist.",
+  image: "/images/projects/dwell/home.webp",
+  imageAlt: "DWELL homepage with a property search for homes in the Philippines.",
+  backdrop: "#d6dfd7",
+  link: "https://dwell-sigma.vercel.app/",
+  github: "https://github.com/VictorHigoy/dwell",
+  caseStudy: "/projects/dwell",
+  status: "In Development" as const,
+};
 
 // "Added" is the first year in the portfolio, not a claimed launch date.
 // Keep original URLs for archived work so a restored site can be relinked.
 export const projects: Project[] = [
+  dwell,
   {
     title: "Back to the Futr",
     category: "Frontend development",

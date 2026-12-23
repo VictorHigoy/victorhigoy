@@ -1,0 +1,49 @@
+.study {
+  font-size: var(--body-size);
+  letter-spacing: -.025em;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 2rem var(--gutter) var(--section-space);
+}
+
+.hero h1 {
+  margin: var(--heading-gap) 0 .12em;
+  font-size: clamp(4rem, 16vw, 17rem);
+}
+
+.hero p, .row h2 {
+  font-size: clamp(1.6rem, 3vw, 3.8rem);
+  font-weight: 460;
+  line-height: 1.08;
+  letter-spacing: -.05em;
+}
+
+.hero p {
+  width: fit-content;
+  background: var(--paper);
+  padding: .18em .32em;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--heading-gap);
+  margin-bottom: var(--heading-gap);
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+  padding-top: var(--heading-gap);
+}
+
+.row h2 { margin-bottom: .5em; }
+.row p { max-width: 62ch; line-height: 1.6; }
+.stack { margin: 1em 0; color: var(--muted); font-size: var(--small-size); }
+.screen { align-self: start; justify-self: center; }
+
+@media (max-width: 800px) {
+  .row { grid-template-columns: 1fr; gap: 24px; }
+}

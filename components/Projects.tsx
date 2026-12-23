@@ -25,7 +25,7 @@ export default function Projects() {
                   src={project.image}
                   alt={project.imageAlt}
                   fill
-                  sizes="(max-width: 700px) 82vw, 40vw"
+                  sizes="(max-width: 700px) 82vw, (max-width: 1000px) 40vw, 46vw"
                   className="object-contain"
                 />
               </div>
@@ -43,7 +43,11 @@ export default function Projects() {
 
           return (
             <article key={project.title} className={styles.project}>
-              {project.status === "live" ? (
+              {project.caseStudy ? (
+                <a href={project.caseStudy} className="block">
+                  {preview}
+                </a>
+              ) : project.status === "live" ? (
                 <a
                   href={project.link}
                   className="block"
@@ -59,8 +63,14 @@ export default function Projects() {
               <div className={styles.caption}>
                 <p>{project.category}</p>
                 {project.status === "archived" && <span>Archived</span>}
+                {project.status === "In Development" && <span>{project.status}</span>}
               </div>
               <p className={styles.technologies}>{project.technologies.join(", ")}</p>
+              {project.caseStudy && (
+                <a className="text-link" href={project.caseStudy}>
+                  View case study <span aria-hidden="true">→</span>
+                </a>
+              )}
               <details className={styles.details}>
                 <summary>
                   Project details<span className="sr-only"> for {project.title}</span>
